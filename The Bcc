@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Bengaluru Crafted Corner</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --pink: #E8417A;
+  --pink-light: #f9c6d8;
+  --teal: #00B4A6;
+  --teal-light: #b2ede8;
+  --yellow: #F7C948;
+  --yellow-light: #fef8dc;
+  --orange: #F47B20;
+  --purple: #7B4FA6;
+  --green: #4CAF50;
+  --white: #FFFFFF;
+  --off: #FFF9F5;
+  --dark: #1A1A2E;
+  --grey: #6B7280;
+  --card-shadow: 0 4px 24px rgba(232,65,122,0.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--off);color:var(--dark);overflow-x:hidden}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#fff0f5}
+::-webkit-scrollbar-thumb{background:var(--pink);border-radius:10px}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.25,1,.5,1),transform .7s cubic-bezier(.25,1,.5,1)}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ── MARQUEE ── */
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-track{overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-flex;animation:marquee 20s linear infinite}
+.marquee-inner:hover{animation-play-state:paused}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;transition:background .4s,box-shadow .4s}
+nav.scrolled{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(232,65,122,.12)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)}
+.brand-name{font-family:'Pacifico',cursive;font-size:1.15rem;background:linear-gradient(135deg,var(--pink),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:13px;font-weight:700;text-decoration:none;color:var(--dark);letter-spacing:.04em;transition:color .2s}
+.nav-links a:hover{color:var(--pink)}
+.nav-cta{background:var(--pink);color:#fff;border:none;padding:10px 22px;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:background .2s,transform .15s}
+.nav-cta:hover{background:#c73368;transform:scale(1.04)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--dark);margin:5px 0;border-radius:2px;transition:.3s}
+#mobileMenu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:3px solid var(--pink-light);padding:20px 24px}
+#mobileMenu.open{display:block}
+#mobileMenu a{display:block;padding:10px 0;font-weight:700;color:var(--dark);text-decoration:none;border-bottom:1px solid #f0f0f0;font-size:15px}
+#mobileMenu a:hover{color:var(--pink)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:linear-gradient(145deg,#fff5f8 0%,#f0fff8 50%,#fff8e0 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px 40px;position:relative;overflow:hidden}
+.hero-blobs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.25}
+.blob1{width:400px;height:400px;background:var(--pink);top:-100px;left:-100px}
+.blob2{width:350px;height:350px;background:var(--teal);bottom:-80px;right:-80px}
+.blob3{width:280px;height:280px;background:var(--yellow);top:40%;left:60%}
+.hero-badge{background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;padding:7px 20px;border-radius:50px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:inline-block;margin-bottom:18px}
+.hero-title{font-family:'Pacifico',cursive;font-size:clamp(2.4rem,7vw,5rem);text-align:center;line-height:1.2;margin-bottom:10px}
+.hero-title .line1{color:var(--pink)}
+.hero-title .line2{color:var(--teal)}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);font-weight:600;color:var(--grey);text-align:center;max-width:560px;line-height:1.7;margin-bottom:32px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:40px}
+.btn-main{background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;padding:15px 36px;border-radius:50px;font-weight:800;font-size:14px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 24px rgba(232,65,122,.35)}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(232,65,122,.45)}
+.btn-outline{background:transparent;color:var(--teal);padding:14px 34px;border-radius:50px;font-weight:800;font-size:14px;border:2px solid var(--teal);cursor:pointer;text-decoration:none;display:inline-block;transition:.2s}
+.btn-outline:hover{background:var(--teal);color:#fff}
+.hero-stats{display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+.stat-pill{background:#fff;border-radius:50px;padding:10px 22px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.08);font-size:13px;font-weight:700}
+.stat-icon{font-size:18px}
+.stat-num{color:var(--pink);font-size:16px}
+
+/* ── MARQUEE BAR ── */
+.marquee-bar{background:linear-gradient(135deg,var(--pink),var(--purple));padding:12px 0}
+.marquee-item{display:inline-flex;align-items:center;gap:8px;padding:0 28px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.marquee-dot{width:6px;height:6px;border-radius:50%;background:var(--yellow);display:inline-block}
+
+/* ── SECTIONS ── */
+.section{padding:80px 24px}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:52px}
+.section-tag{display:inline-block;background:var(--pink-light);color:var(--pink);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 18px;border-radius:50px;margin-bottom:12px}
+.section-tag.teal{background:var(--teal-light);color:var(--teal)}
+.section-tag.yellow{background:var(--yellow-light);color:#b5860a}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,3rem);font-weight:600;line-height:1.25;margin-bottom:12px}
+.section-desc{color:var(--grey);font-size:15px;max-width:520px;margin:0 auto;line-height:1.75}
+
+/* ── CATEGORIES ── */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.cat-card{border-radius:24px;overflow:hidden;cursor:pointer;position:relative;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .35s,box-shadow .35s}
+.cat-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.15)}
+.cat-card-bg{position:absolute;inset:0;transition:transform .5s}
+.cat-card:hover .cat-card-bg{transform:scale(1.06)}
+.cat-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 60%)}
+.cat-label{position:relative;z-index:2;padding:18px;color:#fff}
+.cat-emoji{font-size:28px;margin-bottom:4px;display:block}
+.cat-name{font-size:17px;font-weight:800;display:block}
+.cat-count{font-size:11px;opacity:.75;font-weight:600}
+/* cat bg colours */
+.bg-pink{background:linear-gradient(135deg,#f9a8c9,#e8417a)}
+.bg-teal{background:linear-gradient(135deg,#7be0d8,#00B4A6)}
+.bg-yellow{background:linear-gradient(135deg,#fde68a,#f59e0b)}
+.bg-purple{background:linear-gradient(135deg,#c4b5fd,#7c3aed)}
+.bg-orange{background:linear-gradient(135deg,#fed7aa,#f97316)}
+.bg-green{background:linear-gradient(135deg,#a7f3d0,#059669)}
+
+/* ── PRODUCTS ── */
+.bg-white-section{background:#fff}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.product-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--card-shadow);transition:transform .3s,box-shadow .3s;cursor:pointer;border:1.5px solid rgba(232,65,122,.08)}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(232,65,122,.18)}
+.product-img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.product-img-placeholder{width:100%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:52px;gap:8px}
+.product-body{padding:16px}
+.product-badge{display:inline-block;padding:3px 12px;border-radius:50px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.badge-pink{background:var(--pink-light);color:var(--pink)}
+.badge-teal{background:var(--teal-light);color:var(--teal)}
+.badge-yellow{background:var(--yellow-light);color:#b5860a}
+.badge-purple{background:#ede9fe;color:var(--purple)}
+.product-name{font-weight:800;font-size:15px;margin-bottom:4px;color:var(--dark)}
+.product-desc{font-size:12px;color:var(--grey);line-height:1.6;margin-bottom:12px}
+.product-price{font-weight:800;color:var(--pink);font-size:16px;margin-bottom:12px}
+.product-btn{width:100%;background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;border:none;padding:11px;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;transition:.2s}
+.product-btn:hover{opacity:.9;transform:scale(1.02)}
+
+/* ── SHAPES SECTION ── */
+.bg-gradient-section{background:linear-gradient(160deg,#fff5f8,#f0fff8)}
+.shapes-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:24px}
+.shape-chip{padding:10px 22px;border-radius:50px;background:#fff;border:2px solid var(--pink-light);font-weight:700;font-size:14px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:7px}
+.shape-chip:hover{border-color:var(--pink);background:var(--pink-light);transform:scale(1.05)}
+.sizes-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.size-chip{padding:8px 18px;border-radius:10px;background:#fff;border:2px solid var(--teal-light);font-weight:700;font-size:13px;cursor:pointer;transition:.2s;color:var(--teal)}
+.size-chip:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* ── PROCESS ── */
+.bg-dark-section{background:var(--dark)}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+.process-card{text-align:center;padding:32px 20px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:.3s}
+.process-card:hover{background:rgba(232,65,122,.1);border-color:rgba(232,65,122,.3);transform:translateY(-4px)}
+.process-num{font-family:'Pacifico',cursive;font-size:2.5rem;margin-bottom:12px;display:block}
+.process-title{font-weight:800;font-size:16px;color:#fff;margin-bottom:8px}
+.process-desc{font-size:13px;color:rgba(255,255,255,.6);line-height:1.7}
+
+/* ── CUSTOM ORDER ── */
+.custom-band{background:linear-gradient(135deg,var(--pink),var(--purple));border-radius:32px;padding:56px 40px;text-align:center;position:relative;overflow:hidden}
+.custom-band::before{content:'✦';position:absolute;font-size:180px;opacity:.04;top:-20px;right:-20px;color:#fff}
+.custom-band::after{content:'♥';position:absolute;font-size:140px;opacity:.05;bottom:-20px;left:-10px;color:#fff}
+.custom-band h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);color:#fff;margin-bottom:14px}
+.custom-band p{color:rgba(255,255,255,.82);font-size:15px;max-width:520px;margin:0 auto 32px;line-height:1.8}
+.custom-options{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:32px}
+.custom-tag{background:rgba(255,255,255,.15);color:#fff;padding:8px 18px;border-radius:50px;font-size:13px;font-weight:700;backdrop-filter:blur(4px)}
+.custom-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn-white{background:#fff;color:var(--pink);padding:14px 32px;border-radius:50px;font-weight:800;font-size:14px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:.2s}
+.btn-white:hover{background:var(--yellow);color:var(--dark)}
+.btn-wa{background:#25D366;color:#fff;padding:14px 32px;border-radius:50px;font-weight:800;font-size:14px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+.btn-wa:hover{background:#1ebe59}
+
+/* ── REVIEWS ── */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.review-card{background:#fff;border-radius:20px;padding:28px;box-shadow:var(--card-shadow);border:1.5px solid rgba(232,65,122,.07);transition:.3s}
+.review-card:hover{box-shadow:0 12px 36px rgba(232,65,122,.15);transform:translateY(-4px)}
+.stars{color:#f59e0b;font-size:16px;margin-bottom:12px;letter-spacing:2px}
+.review-text{font-size:14px;color:#444;line-height:1.75;margin-bottom:16px;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:12px}
+.reviewer-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff}
+.reviewer-name{font-weight:800;font-size:14px;color:var(--dark)}
+.reviewer-tag{font-size:11px;color:var(--grey)}
+
+/* ── FAQ ── */
+.faq-list{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1.5px solid rgba(232,65,122,.08)}
+.faq-q{padding:20px 24px;font-weight:800;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s}
+.faq-q:hover{background:#fff5f8}
+.faq-q .icon{color:var(--pink);font-size:20px;transition:transform .3s;flex-shrink:0}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.25,1,.5,1)}
+.faq-a.open{max-height:200px}
+.faq-a-inner{padding:0 24px 18px;font-size:14px;color:var(--grey);line-height:1.8}
+.faq-item.open .icon{transform:rotate(45deg)}
+
+/* ── HOW TO ORDER ── */
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:860px;margin:0 auto}
+.how-card{background:#fff;border-radius:20px;padding:32px 24px;text-align:center;box-shadow:var(--card-shadow);border:2px solid transparent;transition:.3s}
+.how-card:hover{border-color:var(--pink-light);transform:translateY(-4px)}
+.how-num{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.how-icon{font-size:36px;margin-bottom:12px;display:block}
+.how-title{font-weight:800;font-size:15px;margin-bottom:8px;color:var(--dark)}
+.how-desc{font-size:13px;color:var(--grey);line-height:1.7}
+.how-link{display:inline-block;margin-top:12px;color:var(--pink);font-weight:800;font-size:13px;text-decoration:none}
+.how-link:hover{text-decoration:underline}
+
+/* ── EMAIL SIGNUP ── */
+.signup-band{background:linear-gradient(135deg,var(--teal),#0d9488);border-radius:32px;padding:52px 40px;text-align:center}
+.signup-band h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3.5vw,2.6rem);color:#fff;margin-bottom:10px}
+.signup-band p{color:rgba(255,255,255,.8);margin-bottom:28px;font-size:15px}
+.signup-form{display:flex;gap:10px;max-width:440px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.signup-input{flex:1;min-width:220px;padding:14px 22px;border-radius:50px;border:none;font-family:'Nunito',sans-serif;font-size:14px;outline:none;font-weight:600}
+.signup-btn{background:var(--yellow);color:var(--dark);padding:14px 28px;border-radius:50px;border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:.2s}
+.signup-btn:hover{background:#fde047}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);color:#fff;padding:60px 24px 28px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-brand p{color:rgba(255,255,255,.5);font-size:13px;line-height:1.8;margin:12px 0 20px}
+.footer-social{display:flex;gap:10px}
+.social-btn{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;transition:.2s}
+.social-btn:hover{transform:scale(1.15)}
+.ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.wa{background:#25D366}
+.footer-col h4{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:16px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;transition:.2s}
+.footer-col ul li a:hover{color:var(--pink)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.3)}
+.footer-pay{display:flex;gap:8px;align-items:center}
+.pay-chip{background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);font-size:11px;font-weight:700;padding:5px 12px;border-radius:8px}
+
+/* ── STICKY CTA ── */
+.sticky-cta{position:fixed;bottom:-80px;left:0;right:0;z-index:150;display:none;background:#fff;border-top:2px solid var(--pink-light);padding:12px 24px;transition:bottom .4s cubic-bezier(.25,1,.5,1);align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:768px){.sticky-cta{display:flex}}
+.sticky-cta.show{bottom:0}
+.sticky-cta-text p{font-size:13px;font-weight:800;color:var(--dark);margin:0}
+.sticky-cta-text span{font-size:12px;color:var(--pink);font-weight:700}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .footer-top{grid-template-columns:1fr 1fr}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:block}
+}
+@media(max-width:560px){
+  .footer-top{grid-template-columns:1fr}
+  .hero-stats{gap:12px}
+  .stat-pill{padding:8px 16px;font-size:12px}
+  .custom-band{padding:36px 20px}
+  .signup-band{padding:36px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <div class="brand">
+      <!-- Logo SVG representing the colorful brand -->
+      <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#E8417A,#00B4A6,#F7C948);display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid #fff;box-shadow:0 2px 12px rgba(232,65,122,.3)">🎨</div>
+      <div>
+        <div class="brand-name">The Bengaluru</div>
+        <div style="font-family:'Pacifico',cursive;font-size:.95rem;background:linear-gradient(135deg,#00B4A6,#7B4FA6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1">Crafted Corner</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#categories">Shop</a></li>
+      <li><a href="#magnets">Magnets</a></li>
+      <li><a href="#crochet">Crochet</a></li>
+      <li><a href="#custom">Custom</a></li>
+      <li><a href="#howtoorder">How to Order</a></li>
+    </ul>
+    <button class="nav-cta" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order+from+The+Bengaluru+Crafted+Corner','_blank')">Order on WhatsApp 💬</button>
+    <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div id="mobileMenu">
+    <a href="#categories" onclick="document.getElementById('mobileMenu').classList.remove('open')">🛍️ Shop All</a>
+    <a href="#magnets" onclick="document.getElementById('mobileMenu').classList.remove('open')">🧲 Fridge Magnets</a>
+    <a href="#crochet" onclick="document.getElementById('mobileMenu').classList.remove('open')">🧶 Crochet Goodies</a>
+    <a href="#custom" onclick="document.getElementById('mobileMenu').classList.remove('open')">✨ Custom Orders</a>
+    <a href="#howtoorder" onclick="document.getElementById('mobileMenu').classList.remove('open')">📦 How to Order</a>
+    <a href="https://wa.me/91XXXXXXXXXX" onclick="document.getElementById('mobileMenu').classList.remove('open')" style="color:#25D366!important">💬 WhatsApp Us</a>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-blobs"><div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div></div>
+
+  <div style="position:relative;z-index:2;text-align:center;max-width:700px;margin:0 auto">
+    <div class="reveal">
+      <span class="hero-badge">✦ Handcrafted with Love in Bengaluru ✦</span>
+    </div>
+
+    <h1 class="hero-title reveal d1">
+      <span class="line1">The Bengaluru</span><br/>
+      <span class="line2">Crafted Corner</span>
+    </h1>
+
+    <p class="hero-sub reveal d2">
+      Handmade fridge magnets, crochet keychains, butterfly charms &amp; sunflower bouquets — each piece made with love, one stitch at a time 🌻
+    </p>
+
+    <div class="hero-btns reveal d3">
+      <a href="#categories" class="btn-main">🛍️ Explore Collection</a>
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order" class="btn-outline" target="_blank">💬 Order on WhatsApp</a>
+    </div>
+
+    <div class="hero-stats reveal d4">
+      <div class="stat-pill"><span class="stat-icon">🧲</span><div><div class="stat-num">4 Types</div><div>of Magnets</div></div></div>
+      <div class="stat-pill"><span class="stat-icon">🧶</span><div><div class="stat-num">8+ Designs</div><div>Crochet Items</div></div></div>
+      <div class="stat-pill"><span class="stat-icon">✨</span><div><div class="stat-num">100%</div><div>Custom Orders</div></div></div>
+      <div class="stat-pill"><span class="stat-icon">📦</span><div><div class="stat-num">Bulk</div><div>Gifting OK</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ MARQUEE ═══════════ -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <div class="marquee-inner">
+      <span class="marquee-item"><span class="marquee-dot"></span>Handcrafted in Bengaluru</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Photo Printed Fridge Magnets</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Hand-Painted MDF Magnets</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Crochet Butterfly Keychains</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Sunflower Bouquets</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Custom Orders Welcome</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Bulk Gifting Available</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Every Piece Made with Love ♥</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Handcrafted in Bengaluru</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Photo Printed Fridge Magnets</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Hand-Painted MDF Magnets</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Crochet Butterfly Keychains</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Sunflower Bouquets</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Custom Orders Welcome</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Bulk Gifting Available</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Every Piece Made with Love ♥</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SHOP CATEGORIES ═══════════ -->
+<section class="section" id="categories">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">🛍️ Our Collections</span>
+      <h2 class="section-title">Everything Made by Hand,<br/><em style="color:var(--pink)">Just for You</em></h2>
+      <p class="section-desc">From personalised photo magnets to cosy crochet charms — find the perfect handcrafted piece for your home or as a heartfelt gift.</p>
+    </div>
+
+    <div class="cat-grid reveal d1">
+      <!-- Photo Magnets -->
+      <div class="cat-card" onclick="document.getElementById('photo-magnets').scrollIntoView({behavior:'smooth'})">
+        <div class="cat-card-bg bg-pink" style="position:absolute;inset:0"></div>
+        <div class="cat-gradient"></div>
+        <!-- Decorative shapes SVG -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.18" viewBox="0 0 240 240" fill="none">
+          <circle cx="60" cy="70" r="45" fill="#fff"/>
+          <rect x="110" y="30" width="80" height="60" rx="8" fill="#fff"/>
+          <polygon points="170,130 210,180 130,180" fill="#fff"/>
+          <circle cx="60" cy="170" r="35" fill="#fff"/>
+          <path d="M160 130 Q195 145 185 170" stroke="#fff" stroke-width="2"/>
+        </svg>
+        <div class="cat-label">
+          <span class="cat-emoji">📸</span>
+          <span class="cat-name">Photo Magnets</span>
+          <span class="cat-count">Circle · Heart · Star · Hex · Custom Shapes</span>
+        </div>
+      </div>
+
+      <!-- Hand-Painted -->
+      <div class="cat-card" onclick="document.getElementById('painted-magnets').scrollIntoView({behavior:'smooth'})">
+        <div class="cat-card-bg bg-teal" style="position:absolute;inset:0"></div>
+        <div class="cat-gradient"></div>
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.2" viewBox="0 0 240 240" fill="none">
+          <circle cx="120" cy="110" r="65" fill="#fff"/>
+          <path d="M80 80 Q120 50 160 80 Q190 110 160 140 Q120 170 80 140 Q50 110 80 80Z" fill="#fff" opacity=".5"/>
+          <circle cx="120" cy="110" r="20" fill="#fff" opacity=".6"/>
+        </svg>
+        <div class="cat-label">
+          <span class="cat-emoji">🎨</span>
+          <span class="cat-name">Hand-Painted Magnets</span>
+          <span class="cat-count">MDF · Curly Girl · Buddha · Evil Eye · Panda</span>
+        </div>
+      </div>
+
+      <!-- Crochet Keychains -->
+      <div class="cat-card" onclick="document.getElementById('crochet').scrollIntoView({behavior:'smooth'})">
+        <div class="cat-card-bg bg-yellow" style="position:absolute;inset:0"></div>
+        <div class="cat-gradient"></div>
+        <div class="cat-label">
+          <span class="cat-emoji">🧶</span>
+          <span class="cat-name">Crochet Keychains</span>
+          <span class="cat-count">Sunflower · Smiley · Characters · Multi Pack</span>
+        </div>
+      </div>
+
+      <!-- Butterflies & Bows -->
+      <div class="cat-card" onclick="document.getElementById('crochet').scrollIntoView({behavior:'smooth'})">
+        <div class="cat-card-bg bg-purple" style="position:absolute;inset:0"></div>
+        <div class="cat-gradient"></div>
+        <div class="cat-label">
+          <span class="cat-emoji">🦋</span>
+          <span class="cat-name">Bows & Butterflies</span>
+          <span class="cat-count">Bag Charms · Hair Accessories · Keychains</span>
+        </div>
+      </div>
+
+      <!-- Sunflower Bouquets -->
+      <div class="cat-card" onclick="document.getElementById('bouquets').scrollIntoView({behavior:'smooth'})">
+        <div class="cat-card-bg bg-orange" style="position:absolute;inset:0"></div>
+        <div class="cat-gradient"></div>
+        <div class="cat-label">
+          <span class="cat-emoji">🌻</span>
+          <span class="cat-name">Sunflower Bouquets</span>
+          <span class="cat-count">Single · Bouquet of 3–5 · Gift Wrapped</span>
+        </div>
+      </div>
+
+      <!-- Custom Orders -->
+      <div class="cat-card" onclick="document.getElementById('custom').scrollIntoView({behavior:'smooth'})">
+        <div class="cat-card-bg bg-green" style="position:absolute;inset:0"></div>
+        <div class="cat-gradient"></div>
+        <div class="cat-label">
+          <span class="cat-emoji">✨</span>
+          <span class="cat-name">Custom Orders</span>
+          <span class="cat-count">Your Design · Bulk Gifting · Events</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PHOTO MAGNETS ═══════════ -->
+<section class="section bg-white-section" id="photo-magnets">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">📸 Bestseller</span>
+      <h2 class="section-title">Photo-Printed Fridge Magnets</h2>
+      <p class="section-desc">Your favourite memories, beautifully printed on premium MDF in custom shapes & sizes. Send us your photo — we do the rest!</p>
+    </div>
+
+    <!-- Shapes available -->
+    <div class="reveal" style="margin-bottom:36px">
+      <p style="text-align:center;font-weight:800;font-size:13px;color:var(--grey);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px">Available Shapes</p>
+      <div class="shapes-grid">
+        <div class="shape-chip">⭕ Circle</div>
+        <div class="shape-chip">⬛ Square</div>
+        <div class="shape-chip">▭ Rectangle</div>
+        <div class="shape-chip">♥ Heart</div>
+        <div class="shape-chip">★ Star</div>
+        <div class="shape-chip">⬡ Hexagon</div>
+        <div class="shape-chip">✿ Flower</div>
+        <div class="shape-chip">✦ Custom</div>
+      </div>
+      <p style="text-align:center;font-weight:800;font-size:13px;color:var(--grey);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;margin-top:24px">Available Sizes</p>
+      <div class="sizes-grid">
+        <div class="size-chip">2×2 inch</div>
+        <div class="size-chip">3×3 inch</div>
+        <div class="size-chip">3×4 inch</div>
+        <div class="size-chip">4×4 inch</div>
+        <div class="size-chip">4×6 inch</div>
+        <div class="size-chip">5×5 inch</div>
+        <div class="size-chip">Custom Size</div>
+      </div>
+    </div>
+
+    <div class="products-grid reveal d1">
+      <!-- Rectangle -->
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8)">
+          <!-- Rectangle magnet illustration -->
+          <svg width="120" height="90" viewBox="0 0 120 90" fill="none">
+            <rect x="5" y="5" width="110" height="80" rx="8" fill="#c4b5fd" stroke="#7c3aed" stroke-width="2"/>
+            <rect x="12" y="12" width="96" height="66" rx="5" fill="#ede9fe"/>
+            <!-- child face placeholder -->
+            <circle cx="60" cy="40" r="22" fill="#fbbf24" opacity=".7"/>
+            <circle cx="53" cy="37" r="3" fill="#1a1a2e"/>
+            <circle cx="67" cy="37" r="3" fill="#1a1a2e"/>
+            <path d="M52 47 Q60 54 68 47" stroke="#1a1a2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span style="font-size:13px;font-weight:800;color:var(--purple)">Rectangle Magnet</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-pink">Bestseller</span>
+          <div class="product-name">Rectangle Photo Magnet</div>
+          <div class="product-desc">High-gloss photo print on MDF. Perfect for portraits, wedding & celebration photos. Magnet backing included.</div>
+          <div class="product-price">₹Custom Pricing</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order+Rectangle+Photo+Magnets','_blank')">📸 Send My Photo → Order</button>
+        </div>
+      </div>
+
+      <!-- Round -->
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd)">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="44" fill="#93c5fd" stroke="#3b82f6" stroke-width="2.5"/>
+            <circle cx="50" cy="50" r="38" fill="#eff6ff"/>
+            <circle cx="50" cy="45" r="18" fill="#fbbf24" opacity=".75"/>
+            <circle cx="44" cy="42" r="2.5" fill="#1a1a2e"/>
+            <circle cx="56" cy="42" r="2.5" fill="#1a1a2e"/>
+            <path d="M43 51 Q50 57 57 51" stroke="#1a1a2e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <circle cx="72" cy="28" r="5" fill="rgba(255,215,0,.8)"/>
+            <circle cx="72" cy="72" r="5" fill="rgba(255,215,0,.8)"/>
+            <circle cx="28" cy="72" r="5" fill="rgba(255,215,0,.8)"/>
+            <circle cx="28" cy="28" r="5" fill="rgba(255,215,0,.8)"/>
+          </svg>
+          <span style="font-size:13px;font-weight:800;color:#3b82f6">Round Magnet</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-teal">Popular</span>
+          <div class="product-name">Round Photo Magnet</div>
+          <div class="product-desc">Full bleed circular print with acrylic top. Great for individual photos, kids' milestones & memories. Screw pin corners.</div>
+          <div class="product-price">₹Custom Pricing</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order+Round+Photo+Magnets','_blank')">📸 Send My Photo → Order</button>
+        </div>
+      </div>
+
+      <!-- Multi-Shape Pack -->
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#fef9c3,#fde68a)">
+          <svg width="130" height="100" viewBox="0 0 130 100" fill="none">
+            <circle cx="28" cy="35" r="20" fill="#f9a8d4" stroke="#ec4899" stroke-width="1.5"/>
+            <polygon points="65,10 78,35 52,35" fill="#86efac" stroke="#22c55e" stroke-width="1.5"/>
+            <path d="M100 20 L112 20 L112 32 L106 38 L100 32Z" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.5"/>
+            <path d="M65 50 Q65 40 72 50 Q79 60 65 68 Q51 60 58 50 Q65 40 65 50Z" fill="#f9a8d4" stroke="#ec4899" stroke-width="1.5"/>
+            <polygon points="20,75 28,60 36,75" fill="#fbbf24"/>
+            <rect x="50" y="58" width="28" height="30" rx="5" fill="#c4b5fd" stroke="#7c3aed" stroke-width="1.5"/>
+            <path d="M98,62 a15,15 0 1,0 15,15" stroke="#fb923c" stroke-width="2" fill="none"/>
+          </svg>
+          <span style="font-size:13px;font-weight:800;color:#b5860a">Multi-Shape Set</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-yellow">Gifting Special</span>
+          <div class="product-name">Multi-Shape Pack</div>
+          <div class="product-desc">Mix of round, hex, star, heart, flower & more. Ideal for gifting sets, family albums & event favours.</div>
+          <div class="product-price">₹Custom Pricing</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+a+Multi-Shape+Magnet+Pack','_blank')">📸 Send My Photos → Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ HAND-PAINTED MAGNETS ═══════════ -->
+<section class="section bg-gradient-section" id="painted-magnets">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag teal">🎨 Hand-Painted</span>
+      <h2 class="section-title">Hand-Painted MDF Magnets</h2>
+      <p class="section-desc">One-of-a-kind designs painted by hand with vibrant, long-lasting colours on premium MDF. 4-inch round, magnet backing included. ₹150–₹200</p>
+    </div>
+
+    <div class="products-grid reveal d1">
+
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#fce7f3,#f9a8d4)">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="46" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+            <!-- curly girl -->
+            <circle cx="50" cy="42" r="18" fill="#fbbf24" opacity=".8"/>
+            <!-- curly hair -->
+            <path d="M32 38 Q28 20 38 22 Q35 30 42 32" stroke="#1a1a2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M68 38 Q72 20 62 22 Q65 30 58 32" stroke="#1a1a2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M38 32 Q50 24 62 32" stroke="#1a1a2e" stroke-width="3" fill="none"/>
+            <!-- face -->
+            <circle cx="45" cy="40" r="2.5" fill="#1a1a2e"/>
+            <circle cx="55" cy="40" r="2.5" fill="#1a1a2e"/>
+            <path d="M44 48 Q50 54 56 48" stroke="#ec4899" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- flower in hair -->
+            <circle cx="62" cy="28" r="5" fill="#f9a8d4"/>
+            <circle cx="62" cy="28" r="2.5" fill="#fde68a"/>
+            <!-- body/shirt -->
+            <path d="M38 60 Q40 55 50 56 Q60 55 62 60 Q65 75 50 76 Q35 75 38 60Z" fill="#fca5a5"/>
+          </svg>
+          <span style="font-size:12px;font-weight:800;color:#ec4899">Curly Girl</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-pink">Hand-Painted</span>
+          <div class="product-name">Curly Girl</div>
+          <div class="product-desc">Cheerful floral character in soft pink tones. A fan favourite! 4-inch MDF, magnet included.</div>
+          <div class="product-price">₹150 – ₹200</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order+Curly+Girl+Magnet','_blank')">💬 Order Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#fef9c3,#fde68a)">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="46" fill="#fef9c3" stroke="#f59e0b" stroke-width="2"/>
+            <!-- buddha body -->
+            <ellipse cx="50" cy="68" rx="22" ry="18" fill="#fbbf24" opacity=".7"/>
+            <!-- head -->
+            <circle cx="50" cy="40" r="18" fill="#fde68a"/>
+            <!-- serene face -->
+            <circle cx="44" cy="38" r="2" fill="#92400e"/>
+            <circle cx="56" cy="38" r="2" fill="#92400e"/>
+            <path d="M44 46 Q50 50 56 46" stroke="#92400e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- bindi -->
+            <circle cx="50" cy="33" r="2.5" fill="#ef4444" opacity=".8"/>
+            <!-- shimmer dots -->
+            <circle cx="25" cy="35" r="3" fill="#fbbf24" opacity=".6"/>
+            <circle cx="75" cy="35" r="3" fill="#fbbf24" opacity=".6"/>
+            <circle cx="25" cy="65" r="3" fill="#fbbf24" opacity=".6"/>
+            <circle cx="75" cy="65" r="3" fill="#fbbf24" opacity=".6"/>
+            <!-- lotus below -->
+            <path d="M38 76 Q50 68 62 76" stroke="#f9a8d4" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span style="font-size:12px;font-weight:800;color:#b5860a">Baby Buddha</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-yellow">Hand-Painted</span>
+          <div class="product-name">Baby Buddha</div>
+          <div class="product-desc">Serene meditating figure with golden shimmer. Brings calm & positive energy to your space.</div>
+          <div class="product-price">₹150 – ₹200</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order+Baby+Buddha+Magnet','_blank')">💬 Order Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#ede9fe,#c4b5fd)">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="46" fill="#1e1b4b" stroke="#7c3aed" stroke-width="2"/>
+            <!-- evil eye outer ring -->
+            <circle cx="50" cy="50" r="32" fill="#1d4ed8" opacity=".9"/>
+            <circle cx="50" cy="50" r="24" fill="#ffffff" opacity=".9"/>
+            <circle cx="50" cy="50" r="16" fill="#1d4ed8"/>
+            <circle cx="50" cy="50" r="10" fill="#1a1a2e"/>
+            <circle cx="50" cy="50" r="5" fill="#ffffff" opacity=".8"/>
+            <!-- pearl dots around rim -->
+            <circle cx="50" cy="14" r="3" fill="#fff" opacity=".8"/>
+            <circle cx="50" cy="86" r="3" fill="#fff" opacity=".8"/>
+            <circle cx="14" cy="50" r="3" fill="#fff" opacity=".8"/>
+            <circle cx="86" cy="50" r="3" fill="#fff" opacity=".8"/>
+            <circle cx="26" cy="26" r="2.5" fill="#fbbf24" opacity=".8"/>
+            <circle cx="74" cy="26" r="2.5" fill="#fbbf24" opacity=".8"/>
+            <circle cx="26" cy="74" r="2.5" fill="#fbbf24" opacity=".8"/>
+            <circle cx="74" cy="74" r="2.5" fill="#fbbf24" opacity=".8"/>
+          </svg>
+          <span style="font-size:12px;font-weight:800;color:#7c3aed">Evil Eye</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-purple">Hand-Painted</span>
+          <div class="product-name">Evil Eye</div>
+          <div class="product-desc">Hand-painted with pearl & gold embellishments. A powerful protection charm for your home.</div>
+          <div class="product-price">₹150 – ₹200</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order+Evil+Eye+Magnet','_blank')">💬 Order Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#fef9c3,#86efac)">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="46" fill="#fef08a" stroke="#22c55e" stroke-width="2"/>
+            <!-- panda body -->
+            <ellipse cx="50" cy="65" rx="20" ry="18" fill="#fff" stroke="#1a1a2e" stroke-width="1.5"/>
+            <!-- panda head -->
+            <circle cx="50" cy="38" r="18" fill="#fff" stroke="#1a1a2e" stroke-width="1.5"/>
+            <!-- ears -->
+            <circle cx="35" cy="24" r="8" fill="#1a1a2e"/>
+            <circle cx="65" cy="24" r="8" fill="#1a1a2e"/>
+            <!-- eye patches -->
+            <ellipse cx="44" cy="36" rx="6" ry="5" fill="#1a1a2e"/>
+            <ellipse cx="56" cy="36" rx="6" ry="5" fill="#1a1a2e"/>
+            <!-- eyes -->
+            <circle cx="44" cy="36" r="2.5" fill="#fff"/>
+            <circle cx="56" cy="36" r="2.5" fill="#fff"/>
+            <!-- smile -->
+            <path d="M44 46 Q50 52 56 46" stroke="#1a1a2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- headphones -->
+            <path d="M32 35 Q33 20 50 20 Q67 20 68 35" stroke="#3b82f6" stroke-width="4" fill="none"/>
+            <rect x="28" y="32" width="9" height="12" rx="4" fill="#3b82f6"/>
+            <rect x="63" y="32" width="9" height="12" rx="4" fill="#3b82f6"/>
+            <!-- bamboo -->
+            <line x1="78" y1="80" x2="78" y2="40" stroke="#22c55e" stroke-width="4"/>
+            <path d="M78 55 Q88 50 86 60" stroke="#22c55e" stroke-width="2.5" fill="none"/>
+            <path d="M78 68 Q70 63 72 73" stroke="#22c55e" stroke-width="2.5" fill="none"/>
+          </svg>
+          <span style="font-size:12px;font-weight:800;color:#059669">Panda Vibes</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge" style="background:#dcfce7;color:#059669">Hand-Painted</span>
+          <div class="product-name">Panda Vibes</div>
+          <div class="product-desc">Cool panda with headphones & bamboo on sunny yellow. A mood-lifter for any space!</div>
+          <div class="product-price">₹150 – ₹200</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order+Panda+Vibes+Magnet','_blank')">💬 Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="text-align:center;margin-top:36px;background:#fff;border-radius:20px;padding:28px 24px;border:2px dashed var(--pink-light);max-width:700px;margin-left:auto;margin-right:auto">
+      <p style="font-size:22px;margin-bottom:8px">🎨</p>
+      <p style="font-weight:800;font-size:17px;color:var(--pink);margin-bottom:6px">Custom Design Magnet — Your Design, Our Canvas!</p>
+      <p style="font-size:14px;color:var(--grey);margin-bottom:18px">Send us any character, photo, pet portrait, couple design or theme — we'll paint it on MDF. Fully custom, one-of-a-kind.</p>
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+a+Custom+Painted+Magnet" class="btn-main" style="font-size:13px;padding:12px 28px" target="_blank">💬 Request Custom Design</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CROCHET ═══════════ -->
+<section class="section" id="crochet">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag yellow">🧶 Handmade Crochet</span>
+      <h2 class="section-title">Crochet Keychains,<br/><em style="color:var(--teal)">Bows & Butterflies</em></h2>
+      <p class="section-desc">Each piece crocheted by hand in your choice of colour & size. Perfect bag charms, keychains & hair accessories for gifting or everyday joy.</p>
+    </div>
+
+    <div class="products-grid reveal d1">
+
+      <!-- Sunflower Keychain -->
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#fef9c3,#fde68a)">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <!-- stem -->
+            <line x1="50" y1="72" x2="50" y2="90" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M50 82 Q62 76 60 86" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- petals -->
+            <g>
+              <ellipse cx="50" cy="28" rx="7" ry="14" fill="#fbbf24" transform="rotate(0,50,50)"/>
+              <ellipse cx="50" cy="28" rx="7" ry="14" fill="#fbbf24" transform="rotate(45,50,50)"/>
+              <ellipse cx="50" cy="28" rx="7" ry="14" fill="#fbbf24" transform="rotate(90,50,50)"/>
+              <ellipse cx="50" cy="28" rx="7" ry="14" fill="#fbbf24" transform="rotate(135,50,50)"/>
+              <ellipse cx="50" cy="28" rx="7" ry="14" fill="#f59e0b" transform="rotate(22.5,50,50)"/>
+              <ellipse cx="50" cy="28" rx="7" ry="14" fill="#f59e0b" transform="rotate(67.5,50,50)"/>
+              <ellipse cx="50" cy="28" rx="7" ry="14" fill="#f59e0b" transform="rotate(112.5,50,50)"/>
+              <ellipse cx="50" cy="28" rx="7" ry="14" fill="#f59e0b" transform="rotate(157.5,50,50)"/>
+            </g>
+            <circle cx="50" cy="50" r="14" fill="#92400e"/>
+            <circle cx="50" cy="50" r="9" fill="#78350f"/>
+            <!-- gold ring keychain -->
+            <circle cx="50" cy="16" r="5" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+          </svg>
+          <span style="font-size:12px;font-weight:800;color:#b5860a">Sunflower</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-yellow">Crochet</span>
+          <div class="product-name">Sunflower Keychain</div>
+          <div class="product-desc">Bright crocheted sunflower with leaf & gold ring. Cheerful bag charm or keychain. Custom colours available!</div>
+          <div class="product-price">Contact us to order</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order+Sunflower+Keychain','_blank')">💬 Order Now</button>
+        </div>
+      </div>
+
+      <!-- Butterfly Keychain -->
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#fce7f3,#ede9fe)">
+          <svg width="110" height="90" viewBox="0 0 110 90" fill="none">
+            <!-- Left wings -->
+            <ellipse cx="30" cy="38" rx="22" ry="18" fill="#f9a8d4" transform="rotate(-20,30,38)"/>
+            <ellipse cx="28" cy="58" rx="16" ry="12" fill="#f9a8d4" transform="rotate(10,28,58)" opacity=".85"/>
+            <!-- Right wings -->
+            <ellipse cx="80" cy="38" rx="22" ry="18" fill="#c4b5fd" transform="rotate(20,80,38)"/>
+            <ellipse cx="82" cy="58" rx="16" ry="12" fill="#c4b5fd" transform="rotate(-10,82,58)" opacity=".85"/>
+            <!-- body -->
+            <ellipse cx="55" cy="48" rx="5" ry="20" fill="#1a1a2e" opacity=".7"/>
+            <!-- antennae -->
+            <path d="M50 30 Q38 15 35 10" stroke="#1a1a2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="35" cy="10" r="3" fill="#f9a8d4"/>
+            <path d="M60 30 Q72 15 75 10" stroke="#1a1a2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="75" cy="10" r="3" fill="#c4b5fd"/>
+            <!-- bead & ring -->
+            <circle cx="55" cy="5" r="4" fill="#a78bfa"/>
+            <circle cx="55" cy="5" r="4" fill="none" stroke="#d4af37" stroke-width="2"/>
+          </svg>
+          <span style="font-size:12px;font-weight:800;color:#7c3aed">Butterfly Keychain</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-purple">Handmade</span>
+          <div class="product-name">Butterfly Keychain / Bag Charm</div>
+          <div class="product-desc">Delicate crocheted butterflies in vibrant colours with bead detail. Available as keychain or bag charm. All colours!</div>
+          <div class="product-price">Contact us to order</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order+Butterfly+Keychains','_blank')">💬 Order Now</button>
+        </div>
+      </div>
+
+      <!-- Crochet Bows -->
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8)">
+          <svg width="110" height="80" viewBox="0 0 110 80" fill="none">
+            <!-- bow left loop -->
+            <ellipse cx="30" cy="40" rx="24" ry="16" fill="#f9a8d4" stroke="#ec4899" stroke-width="1.5" transform="rotate(-15,30,40)"/>
+            <!-- bow right loop -->
+            <ellipse cx="80" cy="40" rx="24" ry="16" fill="#fca5a5" stroke="#ec4899" stroke-width="1.5" transform="rotate(15,80,40)"/>
+            <!-- center knot -->
+            <ellipse cx="55" cy="40" rx="10" ry="12" fill="#ec4899"/>
+            <!-- left tail -->
+            <path d="M38 52 Q28 68 20 72" stroke="#f9a8d4" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <!-- right tail -->
+            <path d="M72 52 Q82 68 90 72" stroke="#fca5a5" stroke-width="6" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span style="font-size:12px;font-weight:800;color:#ec4899">Crochet Bow</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-pink">Handmade</span>
+          <div class="product-name">Crochet Bows</div>
+          <div class="product-desc">Elegant crocheted bows — perfect as bag charms or hair accessories. Multiple sizes & colours available.</div>
+          <div class="product-price">Contact us to order</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order+Crochet+Bows','_blank')">💬 Order Now</button>
+        </div>
+      </div>
+
+      <!-- Smiley Flowers -->
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <!-- petals -->
+            <circle cx="50" cy="20" r="12" fill="#f9a8d4"/>
+            <circle cx="50" cy="80" r="12" fill="#86efac"/>
+            <circle cx="20" cy="50" r="12" fill="#fde68a"/>
+            <circle cx="80" cy="50" r="12" fill="#a5f3fc"/>
+            <circle cx="29" cy="29" r="12" fill="#fbbf24"/>
+            <circle cx="71" cy="29" r="12" fill="#c4b5fd"/>
+            <circle cx="29" cy="71" r="12" fill="#fb923c"/>
+            <circle cx="71" cy="71" r="12" fill="#f9a8d4"/>
+            <!-- face center -->
+            <circle cx="50" cy="50" r="20" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+            <circle cx="44" cy="46" r="3" fill="#1a1a2e"/>
+            <circle cx="56" cy="46" r="3" fill="#1a1a2e"/>
+            <path d="M42 56 Q50 63 58 56" stroke="#1a1a2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span style="font-size:12px;font-weight:800;color:#059669">Smiley Flowers</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge" style="background:#dcfce7;color:#059669">Crochet</span>
+          <div class="product-name">Smiley Flower Keychain</div>
+          <div class="product-desc">Happy face flowers in multiple cheerful colours. Spread smiles wherever you go! Custom colour combos.</div>
+          <div class="product-price">Contact us to order</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order+Smiley+Flower+Keychains','_blank')">💬 Order Now</button>
+        </div>
+      </div>
+
+      <!-- Characters -->
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd)">
+          <svg width="90" height="100" viewBox="0 0 90 100" fill="none">
+            <!-- Penguin body -->
+            <ellipse cx="45" cy="70" rx="22" ry="25" fill="#1a1a2e"/>
+            <ellipse cx="45" cy="72" rx="14" ry="18" fill="#fff"/>
+            <!-- head -->
+            <circle cx="45" cy="38" r="20" fill="#1a1a2e"/>
+            <ellipse cx="45" cy="40" rx="12" ry="10" fill="#fff"/>
+            <!-- eyes -->
+            <circle cx="40" cy="34" r="4" fill="#fff"/>
+            <circle cx="50" cy="34" r="4" fill="#fff"/>
+            <circle cx="40" cy="34" r="2" fill="#1a1a2e"/>
+            <circle cx="50" cy="34" r="2" fill="#1a1a2e"/>
+            <!-- beak -->
+            <path d="M42 43 L45 48 L48 43Z" fill="#f59e0b"/>
+            <!-- wings -->
+            <ellipse cx="20" cy="65" rx="9" ry="18" fill="#1a1a2e" transform="rotate(15,20,65)"/>
+            <ellipse cx="70" cy="65" rx="9" ry="18" fill="#1a1a2e" transform="rotate(-15,70,65)"/>
+            <!-- scarf -->
+            <rect x="28" y="52" width="34" height="8" rx="4" fill="#ef4444"/>
+            <!-- feet -->
+            <ellipse cx="38" cy="94" rx="8" ry="4" fill="#f59e0b"/>
+            <ellipse cx="52" cy="94" rx="8" ry="4" fill="#f59e0b"/>
+          </svg>
+          <span style="font-size:12px;font-weight:800;color:#3b82f6">Characters</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-teal">Crochet</span>
+          <div class="product-name">Character Keychains</div>
+          <div class="product-desc">Penguin, animals & fully custom character designs. Tell us your favourite character — we'll crochet it!</div>
+          <div class="product-price">Contact us to order</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+Character+Keychains','_blank')">💬 Order Now</button>
+        </div>
+      </div>
+
+      <!-- Multi Design Pack -->
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">
+          <svg width="110" height="90" viewBox="0 0 110 90" fill="none">
+            <!-- heart -->
+            <path d="M25 25 C25 18 15 15 15 25 C15 35 25 42 25 42 C25 42 35 35 35 25 C35 15 25 18 25 25Z" fill="#f9a8d4"/>
+            <!-- evil eye mini -->
+            <circle cx="55" cy="30" r="14" fill="#dbeafe"/>
+            <circle cx="55" cy="30" r="9" fill="#1d4ed8"/>
+            <circle cx="55" cy="30" r="5" fill="#1a1a2e"/>
+            <circle cx="55" cy="30" r="2" fill="#fff"/>
+            <!-- rose -->
+            <circle cx="88" cy="28" r="12" fill="#fca5a5"/>
+            <circle cx="88" cy="28" r="7" fill="#ef4444" opacity=".8"/>
+            <circle cx="88" cy="28" r="3" fill="#b91c1c"/>
+            <!-- rainbow at bottom -->
+            <path d="M12 70 Q55 45 98 70" stroke="#ef4444" stroke-width="3" fill="none"/>
+            <path d="M14 74 Q55 51 96 74" stroke="#f59e0b" stroke-width="3" fill="none"/>
+            <path d="M16 78 Q55 57 94 78" stroke="#22c55e" stroke-width="3" fill="none"/>
+            <path d="M18 82 Q55 63 92 82" stroke="#3b82f6" stroke-width="3" fill="none"/>
+            <path d="M20 86 Q55 69 90 86" stroke="#7c3aed" stroke-width="3" fill="none"/>
+          </svg>
+          <span style="font-size:12px;font-weight:800;color:#7c3aed">Multi Designs</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-purple">Value Pack</span>
+          <div class="product-name">Multi Design Pack</div>
+          <div class="product-desc">Hearts, evil eye, roses & more in one pack. Ideal for gifting sets, return gifts & bulk orders.</div>
+          <div class="product-price">Contact us to order</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+the+Multi+Design+Pack','_blank')">💬 Order Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SUNFLOWER BOUQUETS ═══════════ -->
+<section class="section bg-white-section" id="bouquets">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag yellow">🌻 Gifting Special</span>
+      <h2 class="section-title">Crochet Sunflower Bouquets</h2>
+      <p class="section-desc">Flowers that never wilt! Beautifully crocheted sunflowers gift-wrapped in kraft paper & ribbon — a forever keepsake for someone you love.</p>
+    </div>
+
+    <div class="products-grid reveal d1" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#fef9c3,#fde68a);min-height:200px">
+          <svg width="100" height="130" viewBox="0 0 100 130" fill="none">
+            <!-- stem -->
+            <line x1="50" y1="72" x2="50" y2="118" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+            <!-- leaf -->
+            <path d="M50 96 Q68 88 65 100 Q55 105 50 96Z" fill="#16a34a"/>
+            <!-- petals -->
+            <g>
+              <ellipse cx="50" cy="30" rx="8" ry="16" fill="#fbbf24" transform="rotate(0,50,55)"/>
+              <ellipse cx="50" cy="30" rx="8" ry="16" fill="#f59e0b" transform="rotate(45,50,55)"/>
+              <ellipse cx="50" cy="30" rx="8" ry="16" fill="#fbbf24" transform="rotate(90,50,55)"/>
+              <ellipse cx="50" cy="30" rx="8" ry="16" fill="#f59e0b" transform="rotate(135,50,55)"/>
+              <ellipse cx="50" cy="30" rx="8" ry="16" fill="#fbbf24" transform="rotate(22.5,50,55)"/>
+              <ellipse cx="50" cy="30" rx="8" ry="16" fill="#f59e0b" transform="rotate(67.5,50,55)"/>
+              <ellipse cx="50" cy="30" rx="8" ry="16" fill="#fbbf24" transform="rotate(112.5,50,55)"/>
+              <ellipse cx="50" cy="30" rx="8" ry="16" fill="#f59e0b" transform="rotate(157.5,50,55)"/>
+            </g>
+            <circle cx="50" cy="55" r="16" fill="#92400e"/>
+            <circle cx="50" cy="55" r="10" fill="#78350f"/>
+            <!-- kraft wrap -->
+            <path d="M20 115 Q35 105 50 118 Q65 105 80 115 L78 130 L22 130Z" fill="#d97706" opacity=".6"/>
+            <path d="M20 115 Q35 105 50 118 Q65 105 80 115 L78 130 L22 130Z" fill="#b45309" opacity=".3"/>
+            <!-- ribbon bow -->
+            <path d="M42 118 Q50 112 58 118" stroke="#f59e0b" stroke-width="3" fill="none"/>
+            <circle cx="50" cy="118" r="3" fill="#f59e0b"/>
+          </svg>
+          <span style="font-size:12px;font-weight:800;color:#b5860a">Single Sunflower</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-yellow">Gifting Special</span>
+          <div class="product-name">Single Sunflower Stem</div>
+          <div class="product-desc">One beautiful crocheted sunflower, gift-wrapped in kraft paper & ribbon with a tag. A forever keepsake — never wilts!</div>
+          <div class="product-price">Contact us to order</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+a+Single+Sunflower+Bouquet','_blank')">💬 Order as Gift</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background:linear-gradient(135deg,#fef9c3,#d1fae5);min-height:200px">
+          <svg width="140" height="130" viewBox="0 0 140 130" fill="none">
+            <!-- three sunflowers at different heights -->
+            <!-- Left -->
+            <line x1="40" y1="80" x2="38" y2="118" stroke="#15803d" stroke-width="4"/>
+            <g transform="translate(-10,-15)">
+              <ellipse cx="50" cy="34" rx="6" ry="13" fill="#fbbf24" transform="rotate(0,50,55)"/>
+              <ellipse cx="50" cy="34" rx="6" ry="13" fill="#f59e0b" transform="rotate(60,50,55)"/>
+              <ellipse cx="50" cy="34" rx="6" ry="13" fill="#fbbf24" transform="rotate(120,50,55)"/>
+              <ellipse cx="50" cy="34" rx="6" ry="13" fill="#f59e0b" transform="rotate(180,50,55)"/>
+              <ellipse cx="50" cy="34" rx="6" ry="13" fill="#fbbf24" transform="rotate(240,50,55)"/>
+              <ellipse cx="50" cy="34" rx="6" ry="13" fill="#f59e0b" transform="rotate(300,50,55)"/>
+              <circle cx="50" cy="55" r="13" fill="#92400e"/>
+            </g>
+            <!-- Center (tallest) -->
+            <line x1="70" y1="68" x2="70" y2="118" stroke="#15803d" stroke-width="4"/>
+            <g>
+              <ellipse cx="70" cy="28" rx="7" ry="14" fill="#fbbf24" transform="rotate(0,70,50)"/>
+              <ellipse cx="70" cy="28" rx="7" ry="14" fill="#f59e0b" transform="rotate(45,70,50)"/>
+              <ellipse cx="70" cy="28" rx="7" ry="14" fill="#fbbf24" transform="rotate(90,70,50)"/>
+              <ellipse cx="70" cy="28" rx="7" ry="14" fill="#f59e0b" transform="rotate(135,70,50)"/>
+              <ellipse cx="70" cy="28" rx="7" ry="14" fill="#fbbf24" transform="rotate(22.5,70,50)"/>
+              <ellipse cx="70" cy="28" rx="7" ry="14" fill="#f59e0b" transform="rotate(67.5,70,50)"/>
+              <ellipse cx="70" cy="28" rx="7" ry="14" fill="#fbbf24" transform="rotate(112.5,70,50)"/>
+              <ellipse cx="70" cy="28" rx="7" ry="14" fill="#f59e0b" transform="rotate(157.5,70,50)"/>
+              <circle cx="70" cy="50" r="15" fill="#92400e"/>
+              <circle cx="70" cy="50" r="9" fill="#78350f"/>
+            </g>
+            <!-- Right -->
+            <line x1="100" y1="80" x2="102" y2="118" stroke="#15803d" stroke-width="4"/>
+            <g transform="translate(50,-15)">
+              <ellipse cx="50" cy="34" rx="6" ry="13" fill="#fbbf24" transform="rotate(0,50,55)"/>
+              <ellipse cx="50" cy="34" rx="6" ry="13" fill="#f59e0b" transform="rotate(60,50,55)"/>
+              <ellipse cx="50" cy="34" rx="6" ry="13" fill="#fbbf24" transform="rotate(120,50,55)"/>
+              <ellipse cx="50" cy="34" rx="6" ry="13" fill="#f59e0b" transform="rotate(180,50,55)"/>
+              <ellipse cx="50" cy="34" rx="6" ry="13" fill="#fbbf24" transform="rotate(240,50,55)"/>
+              <ellipse cx="50" cy="34" rx="6" ry="13" fill="#f59e0b" transform="rotate(300,50,55)"/>
+              <circle cx="50" cy="55" r="13" fill="#92400e"/>
+            </g>
+            <!-- Green leaves -->
+            <path d="M40 95 Q55 86 52 98 Q46 104 40 95Z" fill="#16a34a"/>
+            <path d="M100 92 Q85 84 88 96 Q94 102 100 92Z" fill="#16a34a"/>
+            <!-- kraft wrapping bottom -->
+            <path d="M18 115 Q70 102 122 115 L118 130 L22 130Z" fill="#b45309" opacity=".55"/>
+            <path d="M25 116 Q70 105 115 116" stroke="#92400e" stroke-width="2" fill="none" opacity=".5"/>
+            <!-- ribbon -->
+            <path d="M55 116 Q70 108 85 116" stroke="#f59e0b" stroke-width="3.5" fill="none"/>
+            <circle cx="70" cy="116" r="4" fill="#fbbf24"/>
+          </svg>
+          <span style="font-size:12px;font-weight:800;color:#059669">Bouquet of 3–5</span>
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-yellow">Gifting Special</span>
+          <div class="product-name">Sunflower Bouquet (3–5 Flowers)</div>
+          <div class="product-desc">A gorgeous bouquet of 3–5 crocheted sunflowers, kraft-wrapped with ribbon & tag. Lasts forever — the perfect heartfelt gift!</div>
+          <div class="product-price">Contact us to order</div>
+          <button class="product-btn" onclick="window.open('https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order+a+Sunflower+Bouquet','_blank')">💬 Order as Gift</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CUSTOM ORDERS ═══════════ -->
+<section class="section bg-gradient-section" id="custom">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="custom-band">
+        <h2>✨ Your Idea, Our Craft</h2>
+        <p>Send us any photo, character, colour or theme — we'll create a completely personalised piece just for you. Bulk gifting for events, weddings & corporates most welcome!</p>
+
+        <div class="custom-options">
+          <span class="custom-tag">📸 Photo Magnets</span>
+          <span class="custom-tag">🐾 Pet Portraits</span>
+          <span class="custom-tag">💑 Couple Designs</span>
+          <span class="custom-tag">🎂 Birthday Gifts</span>
+          <span class="custom-tag">💒 Wedding Favours</span>
+          <span class="custom-tag">🏢 Corporate Gifting</span>
+          <span class="custom-tag">🎨 Any Character / Theme</span>
+          <span class="custom-tag">📦 Bulk Orders</span>
+        </div>
+
+        <div class="custom-btns">
+          <a href="https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+discuss+a+custom+order" class="btn-wa" target="_blank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 0C5.373 0 0 5.373 0 12c0 2.125.557 4.118 1.529 5.847L.057 23.945l6.236-1.637A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zM12 22c-1.892 0-3.666-.52-5.18-1.428l-.374-.218-3.85 1.011 1.03-3.745-.24-.39A9.952 9.952 0 0 1 2 12c0-5.514 4.487-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg>
+            Chat on WhatsApp
+          </a>
+          <a href="https://instagram.com/TheBengaluruCraftedCorner" class="btn-white" target="_blank">📷 Instagram DM</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROCESS ═══════════ -->
+<section class="section bg-dark-section">
+  <div class="section-inner">
+    <div class="section-header reveal" style="color:#fff">
+      <span class="section-tag" style="background:rgba(232,65,122,.2);color:#f9a8d4">✦ The Process</span>
+      <h2 class="section-title" style="color:#fff">How We Make<br/><em style="color:var(--yellow)">Each Piece</em></h2>
+      <p class="section-desc" style="color:rgba(255,255,255,.55)">Every order is made fresh — we don't keep ready stock. Your piece is made to order, just for you.</p>
+    </div>
+
+    <div class="process-grid reveal d1">
+      <div class="process-card">
+        <span class="process-num" style="color:var(--pink)">01</span>
+        <div class="process-title">You Share Your Idea</div>
+        <div class="process-desc">Send us your photo, design, colour preference or just a vague idea on WhatsApp or Instagram DM. We'll take it from there!</div>
+      </div>
+      <div class="process-card">
+        <span class="process-num" style="color:var(--yellow)">02</span>
+        <div class="process-title">We Confirm & Create</div>
+        <div class="process-desc">We confirm your order details, size & pricing. Then we get our hands busy — painting, crocheting or printing, just for you.</div>
+      </div>
+      <div class="process-card">
+        <span class="process-num" style="color:var(--teal)">03</span>
+        <div class="process-title">Quality Check & Pack</div>
+        <div class="process-desc">Each piece is checked, lovingly packed & ready for delivery. Every piece ships with care — your joy is our priority.</div>
+      </div>
+      <div class="process-card">
+        <span class="process-num" style="color:var(--purple)">04</span>
+        <div class="process-title">Delivered with Love ♥</div>
+        <div class="process-desc">Your handcrafted piece arrives at your doorstep, ready to be gifted or displayed — made with love in Bengaluru!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ REVIEWS ═══════════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">⭐ Customer Love</span>
+      <h2 class="section-title">What Our Customers Say</h2>
+    </div>
+
+    <div class="reviews-grid reveal d1">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Ordered photo magnets for my son's birthday — they came out absolutely stunning! The quality is superb and delivery was super fast. Will definitely order again!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:linear-gradient(135deg,var(--pink),var(--orange))">P</div>
+          <div>
+            <div class="reviewer-name">Priya M.</div>
+            <div class="reviewer-tag">Verified · Photo Magnets</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card" style="background:linear-gradient(135deg,#fff5f8,#f0fff8)">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The butterfly keychains were the hit of our event return gifts! Ordered 50 pieces in different colours — every single one was perfect. Thank you so much!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:linear-gradient(135deg,var(--teal),#059669)">R</div>
+          <div>
+            <div class="reviewer-name">Ranjitha K.</div>
+            <div class="reviewer-tag">Verified · Bulk Keychains</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The sunflower bouquet I gifted my mother made her cry happy tears! She said it's the most thoughtful gift she's ever received. Absolutely love the craft!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:linear-gradient(135deg,var(--yellow),var(--orange))">S</div>
+          <div>
+            <div class="reviewer-name">Shruthi A.</div>
+            <div class="reviewer-tag">Verified · Sunflower Bouquet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ HOW TO ORDER ═══════════ -->
+<section class="section bg-white-section" id="howtoorder">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag teal">📦 Simple Steps</span>
+      <h2 class="section-title">How to Order</h2>
+      <p class="section-desc">Ordering is super easy — no website checkout needed! Just reach us directly.</p>
+    </div>
+
+    <div class="how-grid reveal d1">
+      <div class="how-card">
+        <span class="how-icon">💬</span>
+        <div class="how-title">WhatsApp Us</div>
+        <div class="how-desc">Message or call us directly on WhatsApp. Share your photo, design & quantity. We respond quickly!</div>
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order+from+The+Bengaluru+Crafted+Corner" class="how-link" target="_blank">Open WhatsApp →</a>
+      </div>
+      <div class="how-card">
+        <span class="how-icon">📷</span>
+        <div class="how-title">Instagram DM</div>
+        <div class="how-desc">Slide into our DMs on Instagram! Tag us, share your ideas or just say hi — we love connecting with you.</div>
+        <a href="https://instagram.com/TheBengaluruCraftedCorner" class="how-link" target="_blank">@TheBengaluruCraftedCorner →</a>
+      </div>
+      <div class="how-card">
+        <span class="how-icon">🤝</span>
+        <div class="how-title">We Confirm & Craft</div>
+        <div class="how-desc">We confirm your design, size & price. Then we start crafting your personalised piece with love!</div>
+      </div>
+      <div class="how-card">
+        <span class="how-icon">🚚</span>
+        <div class="how-title">Delivery to You</div>
+        <div class="how-desc">Your piece is packed carefully and delivered to your door. Bulk orders & events most welcome!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section class="section bg-gradient-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">❓ FAQ</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-list reveal d1">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Will my photo magnet look exactly like the photo I send?<span class="icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes! We print your exact photo with high-gloss finish on premium MDF. Please send a clear, high-resolution photo for best results. We'll share a preview if needed before printing.</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Can I choose my own colours for crochet items?<span class="icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Absolutely! All crochet items — keychains, butterflies, bows & bouquets — are available in your choice of colours. Just tell us your preferred shades when ordering and we'll match them as closely as possible.</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Do you take bulk or event orders?<span class="icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes, absolutely! We love bulk orders for birthdays, weddings, corporate gifting, baby showers & events. Discounts are available for large quantities. Just WhatsApp us with your requirements and we'll work out a great deal!</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">How long does an order take?<span class="icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Each piece is made to order! Photo magnets typically take 2–4 days. Hand-painted magnets take 4–6 days. Crochet items take 3–5 days depending on quantity. Bulk orders may need more time — please order in advance for events.</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Do you deliver outside Bengaluru?<span class="icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes! We ship pan-India. Shipping charges may apply depending on location. For Bengaluru customers, local pickup or delivery can also be arranged. WhatsApp us to discuss shipping options.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ EMAIL SIGNUP ═══════════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="signup-band">
+        <h2>Get Early Access to New Collections 🌻</h2>
+        <p>Be the first to know about new designs, seasonal launches & exclusive offers from The Bengaluru Crafted Corner!</p>
+        <div class="signup-form">
+          <input type="email" placeholder="your@email.com" class="signup-input"/>
+          <button class="signup-btn">Subscribe ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="font-family:'Pacifico',cursive;font-size:1.4rem;background:linear-gradient(135deg,var(--pink),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent">The Bengaluru Crafted Corner</div>
+        <p>Handcrafted with love in Bengaluru 🌸 Fridge magnets, crochet keychains, butterflies, bows & sunflower bouquets — each piece made for you.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/TheBengaluruCraftedCorner" class="social-btn ig" target="_blank" aria-label="Instagram">📷</a>
+          <a href="https://wa.me/91XXXXXXXXXX" class="social-btn wa" target="_blank" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#photo-magnets">Photo Magnets</a></li>
+          <li><a href="#painted-magnets">Hand-Painted Magnets</a></li>
+          <li><a href="#crochet">Crochet Keychains</a></li>
+          <li><a href="#crochet">Butterfly Keychains</a></li>
+          <li><a href="#crochet">Crochet Bows</a></li>
+          <li><a href="#bouquets">Sunflower Bouquets</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#custom">Custom Orders</a></li>
+          <li><a href="#custom">Bulk / Event Orders</a></li>
+          <li><a href="#howtoorder">How to Order</a></li>
+          <li><a href="https://wa.me/91XXXXXXXXXX">WhatsApp Us</a></li>
+          <li><a href="https://instagram.com/TheBengaluruCraftedCorner">Instagram</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order">💬 WhatsApp Order</a></li>
+          <li><a href="https://instagram.com/TheBengaluruCraftedCorner">📷 @TheBengaluruCraftedCorner</a></li>
+          <li><a href="#howtoorder">📦 How to Order</a></li>
+          <li><a href="#custom">🎨 Custom Requests</a></li>
+        </ul>
+        <div style="margin-top:20px;background:rgba(255,255,255,.06);border-radius:12px;padding:14px">
+          <p style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:6px;font-weight:700">BASED IN</p>
+          <p style="font-size:14px;color:rgba(255,255,255,.7);font-weight:700">📍 Bengaluru, Karnataka</p>
+          <p style="font-size:12px;color:rgba(255,255,255,.4);margin-top:4px">Pan-India delivery available</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 The Bengaluru Crafted Corner. Handcrafted with ♥ in Bengaluru, India.</p>
+      <div class="footer-pay">
+        <div class="pay-chip">UPI</div>
+        <div class="pay-chip">GPay</div>
+        <div class="pay-chip">PhonePe</div>
+        <div class="pay-chip">Cash</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky mobile CTA -->
+<div id="stickyCta" class="sticky-cta">
+  <div class="sticky-cta-text">
+    <p>The Bengaluru Crafted Corner 🎨</p>
+    <span>Custom orders open!</span>
+  </div>
+  <a href="https://wa.me/91XXXXXXXXXX?text=Hi!+I+want+to+order" class="btn-main" style="font-size:12px;padding:11px 22px" target="_blank">💬 Order Now</a>
+</div>
+
+<script>
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav scroll
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('stickyCta').classList.toggle('show', window.scrollY > 500);
+});
+
+// Initial reveal for elements in view
+window.addEventListener('load', () => {
+  document.querySelectorAll('.reveal').forEach(el => {
+    if(el.getBoundingClientRect().top < window.innerHeight)
+      setTimeout(() => el.classList.add('visible'), 80);
+  });
+});
+
+// FAQ
+function toggleFaq(el) {
+  const ans = el.querySelector('.faq-a');
+  const open = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-a').classList.remove('open');
+  });
+  if(!open){ el.classList.add('open'); ans.classList.add('open'); }
+}
+
+// Mobile menu close on nav click
+document.querySelectorAll('#mobileMenu a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+});
+</script>
+</body>
+</html>
